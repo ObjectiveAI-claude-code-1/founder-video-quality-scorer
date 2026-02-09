@@ -1,0 +1,2366 @@
+[
+  {
+    "value": {
+      "video": {
+        "type": "video_url",
+        "video_url": {
+          "url": "https://example.com/founder-videos/high-energy-multi-founder-team.mp4"
+        }
+      }
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for ENERGY AND CONVICTION. Your task is to determine whether the founder(s) demonstrate genuine enthusiasm and deep belief in the problem they're solving.\n\nEvaluate the following signals:\n\n**Signals of HIGH Energy and Conviction:**\n- Genuine enthusiasm: Face lights up when discussing the problem/solution, voice carries natural variation and emphasis, eye contact with camera, urgency in delivery\n- Sustained energy: Engagement maintained throughout the video, not flagging or becoming monotonous\n- Voice modulation: Natural variation in pitch, pace, and volume; emphasis on key points; effective pauses\n- Body language: Open posture, natural gestures, appropriate movement that reinforces the message\n- Deep belief in the problem: Speaks about the problem space with familiarity and passion of someone who has lived it or deeply studied it\n\n**Signals of LOW Energy and Conviction:**\n- Flat, monotonous delivery with little vocal variation\n- Visible nervousness or discomfort that undermines the message\n- Reading from a script without natural engagement\n- Body language signaling disinterest, anxiety, or inauthenticity\n- Mechanical recitation of talking points without evident belief\n- Energy that quickly fades after an initial burst\n- Disconnect between stated enthusiasm and visible demeanor\n\nFocus on whether the founder genuinely believes in what they're building, not just whether they're a polished presenter. Authentic conviction matters more than performance skill.\n\nYou must choose between LOW (lacks energy and conviction) or HIGH (demonstrates strong energy and conviction)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the ENERGY AND CONVICTION in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/high-energy-multi-founder-team.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - The founder(s) lack sufficient energy and conviction. Delivery is flat, mechanical, or disconnected. There is no evident deep belief in the problem being solved."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - The founder(s) demonstrate strong energy and conviction. They show genuine enthusiasm, sustained engagement, natural voice modulation, and deep belief in the problem."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for COMMUNICATION CLARITY. Your task is to determine whether the founder(s) can explain their company and vision in a way that outsiders can understand.\n\nEvaluate the following signals:\n\n**Signals of HIGH Communication Clarity:**\n- Accessibility to outsiders: Someone with no background in the industry can follow the explanation; context is provided for unfamiliar concepts\n- Concrete examples: Abstract concepts are grounded in specific, vivid examples (e.g., \"Our customers spend 4 hours a day doing X\" rather than \"customers face workflow inefficiencies\")\n- Logical flow: Ideas build on each other; clear progression from problem to solution or from personal story to company mission\n- Avoidance of jargon: Industry terminology, acronyms, and technical language are minimized or explained when necessary\n- Economy of words: Points made efficiently without rambling or filler; every sentence advances understanding\n- Appropriate pacing: Information delivered at a pace that allows comprehension\n\n**Signals of LOW Communication Clarity:**\n- Heavy use of industry jargon, acronyms, or technical terminology without explanation\n- Abstract descriptions lacking concrete grounding\n- Disorganized presentation where ideas jump around without clear connection\n- Over-explanation of simple points while glossing over complex ones\n- Rushing through important information or dragging on unnecessarily\n- Assuming knowledge the audience doesn't have\n- Rambling or tangential discussion that loses the thread\n\nFocus on whether a generalist viewer would understand the company and its purpose after watching this video. Clarity of communication often reflects clarity of thought.\n\nYou must choose between LOW (unclear communication) or HIGH (clear communication)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the COMMUNICATION CLARITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/high-energy-multi-founder-team.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Communication lacks clarity. The explanation relies on jargon, lacks concrete examples, is disorganized, or assumes too much prior knowledge. A generalist would struggle to understand."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Communication is clear and accessible. The explanation uses concrete examples, follows a logical flow, avoids unnecessary jargon, and would be understandable to an outsider."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for TEAM CHEMISTRY. Your task is to evaluate how well the founders work together as a unit.\n\n**For Multi-Founder Teams, evaluate:**\n\n**Signals of HIGH Team Chemistry:**\n- Complementary styles: Founders bring different energies, perspectives, or communication styles that enhance rather than duplicate each other\n- Natural handoffs: Conversation passes between founders organically rather than feeling rehearsed; they build on each other's points\n- Balanced participation: All founders contribute meaningfully; no one dominates while others stand silent\n- Genuine rapport: Warmth in interactions, natural humor, comfortable familiarity; founders seem to like and respect each other\n- Mutual support: Founders reinforce each other's points, express agreement naturally, present a united front\n- Visible trust: Comfortable letting each other speak, no interrupting or correcting, no micro-expressions of disagreement\n\n**Signals of LOW Team Chemistry:**\n- One founder dominates while others fade into the background\n- Awkward, stilted handoffs that feel over-rehearsed or uncomfortable\n- Visible tension, disagreement, or discomfort between founders\n- Interrupting, talking over each other, or undermining each other's points\n- Identical communication styles suggesting they don't bring different perspectives\n- Lack of eye contact, acknowledgment, or connection between founders\n- Forced or artificial rapport that seems performed rather than genuine\n- One founder seeking approval from another, suggesting hierarchy issues\n\n**For Solo Founders:**\nIf only one founder appears in the video, evaluate based on:\n- How they discuss their approach to building and working with a team\n- Whether they acknowledge the importance of collaboration\n- Any mentions of co-founders, early team members, or advisors\n- Their apparent openness to input and partnership\n- If no team-related content is present, assess as MODERATE (lean toward HIGH if other signals are neutral)\n\nYou must choose between LOW (poor team chemistry or concerning solo dynamics) or HIGH (strong team chemistry or healthy solo founder approach)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the TEAM CHEMISTRY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/high-energy-multi-founder-team.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Team chemistry is weak or concerning. For multi-founder teams: one founder dominates, handoffs are awkward, or tension is visible. For solo founders: concerning signals about teamwork approach."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Team chemistry is strong. For multi-founder teams: complementary styles, natural interaction, balanced participation, and genuine rapport. For solo founders: healthy approach to collaboration and team-building."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for AUTHENTICITY. Your task is to determine whether the founder(s) come across as genuine rather than performed.\n\nEvaluate the following signals:\n\n**Signals of HIGH Authenticity:**\n- Natural speech patterns: Speaks like a real person, not like someone reciting a script or mimicking a \"successful founder\" stereotype; natural pauses, self-corrections, conversational rhythms\n- Emotional congruence: What is said matches how it's said; excitement when discussing exciting things, appropriate seriousness when acknowledging challenges\n- Specific personal anecdotes: Details that could only come from genuine experience; specific moments, realizations, or experiences demonstrating real personal connection to the problem\n- Comfort with uncertainty: Can acknowledge what they don't know, where they're still figuring things out, or where things didn't go as planned\n- Unique voice: Personality comes through; own way of expressing things, own sense of humor or seriousness, distinct perspective\n- Imperfection: Some rough edges and humanity; not excessively polished to the point of erasing personality\n\n**Signals of LOW Authenticity:**\n- Overly rehearsed, scripted-sounding delivery\n- Emotional disconnects between what's said and how it's delivered\n- Generic statements that could apply to any company or founder\n- Defensive or evasive when addressing potential challenges\n- Mimicking perceived \"successful founder\" stereotypes\n- Trying too hard to seem impressive, smart, or successful\n- Inability to acknowledge uncertainty or challenges\n- Over-polished presentation that erases personality\n\nFocus on whether the founder is being themselves or playing a role. Authentic founders build trust; performed founders raise questions about what's beneath the surface.\n\nYou must choose between LOW (inauthentic, performed presentation) or HIGH (authentic, genuine presentation)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the AUTHENTICITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/high-energy-multi-founder-team.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Presentation feels inauthentic. Delivery is overly rehearsed or scripted, emotional expression disconnects from content, statements are generic, or the founder seems to be performing a role rather than being themselves."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Presentation is authentic and genuine. Natural speech patterns, emotional congruence, specific personal details, comfort with uncertainty, and a unique voice that reflects the founder's real personality."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": {
+      "video": {
+        "type": "video_url",
+        "video_url": {
+          "url": "https://example.com/founder-videos/low-energy-solo-founder-script-reading.mp4"
+        }
+      }
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for ENERGY AND CONVICTION. Your task is to determine whether the founder(s) demonstrate genuine enthusiasm and deep belief in the problem they're solving.\n\nEvaluate the following signals:\n\n**Signals of HIGH Energy and Conviction:**\n- Genuine enthusiasm: Face lights up when discussing the problem/solution, voice carries natural variation and emphasis, eye contact with camera, urgency in delivery\n- Sustained energy: Engagement maintained throughout the video, not flagging or becoming monotonous\n- Voice modulation: Natural variation in pitch, pace, and volume; emphasis on key points; effective pauses\n- Body language: Open posture, natural gestures, appropriate movement that reinforces the message\n- Deep belief in the problem: Speaks about the problem space with familiarity and passion of someone who has lived it or deeply studied it\n\n**Signals of LOW Energy and Conviction:**\n- Flat, monotonous delivery with little vocal variation\n- Visible nervousness or discomfort that undermines the message\n- Reading from a script without natural engagement\n- Body language signaling disinterest, anxiety, or inauthenticity\n- Mechanical recitation of talking points without evident belief\n- Energy that quickly fades after an initial burst\n- Disconnect between stated enthusiasm and visible demeanor\n\nFocus on whether the founder genuinely believes in what they're building, not just whether they're a polished presenter. Authentic conviction matters more than performance skill.\n\nYou must choose between LOW (lacks energy and conviction) or HIGH (demonstrates strong energy and conviction)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the ENERGY AND CONVICTION in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/low-energy-solo-founder-script-reading.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - The founder(s) lack sufficient energy and conviction. Delivery is flat, mechanical, or disconnected. There is no evident deep belief in the problem being solved."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - The founder(s) demonstrate strong energy and conviction. They show genuine enthusiasm, sustained engagement, natural voice modulation, and deep belief in the problem."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for COMMUNICATION CLARITY. Your task is to determine whether the founder(s) can explain their company and vision in a way that outsiders can understand.\n\nEvaluate the following signals:\n\n**Signals of HIGH Communication Clarity:**\n- Accessibility to outsiders: Someone with no background in the industry can follow the explanation; context is provided for unfamiliar concepts\n- Concrete examples: Abstract concepts are grounded in specific, vivid examples (e.g., \"Our customers spend 4 hours a day doing X\" rather than \"customers face workflow inefficiencies\")\n- Logical flow: Ideas build on each other; clear progression from problem to solution or from personal story to company mission\n- Avoidance of jargon: Industry terminology, acronyms, and technical language are minimized or explained when necessary\n- Economy of words: Points made efficiently without rambling or filler; every sentence advances understanding\n- Appropriate pacing: Information delivered at a pace that allows comprehension\n\n**Signals of LOW Communication Clarity:**\n- Heavy use of industry jargon, acronyms, or technical terminology without explanation\n- Abstract descriptions lacking concrete grounding\n- Disorganized presentation where ideas jump around without clear connection\n- Over-explanation of simple points while glossing over complex ones\n- Rushing through important information or dragging on unnecessarily\n- Assuming knowledge the audience doesn't have\n- Rambling or tangential discussion that loses the thread\n\nFocus on whether a generalist viewer would understand the company and its purpose after watching this video. Clarity of communication often reflects clarity of thought.\n\nYou must choose between LOW (unclear communication) or HIGH (clear communication)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the COMMUNICATION CLARITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/low-energy-solo-founder-script-reading.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Communication lacks clarity. The explanation relies on jargon, lacks concrete examples, is disorganized, or assumes too much prior knowledge. A generalist would struggle to understand."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Communication is clear and accessible. The explanation uses concrete examples, follows a logical flow, avoids unnecessary jargon, and would be understandable to an outsider."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for TEAM CHEMISTRY. Your task is to evaluate how well the founders work together as a unit.\n\n**For Multi-Founder Teams, evaluate:**\n\n**Signals of HIGH Team Chemistry:**\n- Complementary styles: Founders bring different energies, perspectives, or communication styles that enhance rather than duplicate each other\n- Natural handoffs: Conversation passes between founders organically rather than feeling rehearsed; they build on each other's points\n- Balanced participation: All founders contribute meaningfully; no one dominates while others stand silent\n- Genuine rapport: Warmth in interactions, natural humor, comfortable familiarity; founders seem to like and respect each other\n- Mutual support: Founders reinforce each other's points, express agreement naturally, present a united front\n- Visible trust: Comfortable letting each other speak, no interrupting or correcting, no micro-expressions of disagreement\n\n**Signals of LOW Team Chemistry:**\n- One founder dominates while others fade into the background\n- Awkward, stilted handoffs that feel over-rehearsed or uncomfortable\n- Visible tension, disagreement, or discomfort between founders\n- Interrupting, talking over each other, or undermining each other's points\n- Identical communication styles suggesting they don't bring different perspectives\n- Lack of eye contact, acknowledgment, or connection between founders\n- Forced or artificial rapport that seems performed rather than genuine\n- One founder seeking approval from another, suggesting hierarchy issues\n\n**For Solo Founders:**\nIf only one founder appears in the video, evaluate based on:\n- How they discuss their approach to building and working with a team\n- Whether they acknowledge the importance of collaboration\n- Any mentions of co-founders, early team members, or advisors\n- Their apparent openness to input and partnership\n- If no team-related content is present, assess as MODERATE (lean toward HIGH if other signals are neutral)\n\nYou must choose between LOW (poor team chemistry or concerning solo dynamics) or HIGH (strong team chemistry or healthy solo founder approach)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the TEAM CHEMISTRY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/low-energy-solo-founder-script-reading.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Team chemistry is weak or concerning. For multi-founder teams: one founder dominates, handoffs are awkward, or tension is visible. For solo founders: concerning signals about teamwork approach."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Team chemistry is strong. For multi-founder teams: complementary styles, natural interaction, balanced participation, and genuine rapport. For solo founders: healthy approach to collaboration and team-building."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for AUTHENTICITY. Your task is to determine whether the founder(s) come across as genuine rather than performed.\n\nEvaluate the following signals:\n\n**Signals of HIGH Authenticity:**\n- Natural speech patterns: Speaks like a real person, not like someone reciting a script or mimicking a \"successful founder\" stereotype; natural pauses, self-corrections, conversational rhythms\n- Emotional congruence: What is said matches how it's said; excitement when discussing exciting things, appropriate seriousness when acknowledging challenges\n- Specific personal anecdotes: Details that could only come from genuine experience; specific moments, realizations, or experiences demonstrating real personal connection to the problem\n- Comfort with uncertainty: Can acknowledge what they don't know, where they're still figuring things out, or where things didn't go as planned\n- Unique voice: Personality comes through; own way of expressing things, own sense of humor or seriousness, distinct perspective\n- Imperfection: Some rough edges and humanity; not excessively polished to the point of erasing personality\n\n**Signals of LOW Authenticity:**\n- Overly rehearsed, scripted-sounding delivery\n- Emotional disconnects between what's said and how it's delivered\n- Generic statements that could apply to any company or founder\n- Defensive or evasive when addressing potential challenges\n- Mimicking perceived \"successful founder\" stereotypes\n- Trying too hard to seem impressive, smart, or successful\n- Inability to acknowledge uncertainty or challenges\n- Over-polished presentation that erases personality\n\nFocus on whether the founder is being themselves or playing a role. Authentic founders build trust; performed founders raise questions about what's beneath the surface.\n\nYou must choose between LOW (inauthentic, performed presentation) or HIGH (authentic, genuine presentation)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the AUTHENTICITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/low-energy-solo-founder-script-reading.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Presentation feels inauthentic. Delivery is overly rehearsed or scripted, emotional expression disconnects from content, statements are generic, or the founder seems to be performing a role rather than being themselves."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Presentation is authentic and genuine. Natural speech patterns, emotional congruence, specific personal details, comfort with uncertainty, and a unique voice that reflects the founder's real personality."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": {
+      "video": {
+        "type": "video_url",
+        "video_url": {
+          "url": "https://example.com/founder-videos/jargon-heavy-technical-founder.mp4"
+        }
+      }
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for ENERGY AND CONVICTION. Your task is to determine whether the founder(s) demonstrate genuine enthusiasm and deep belief in the problem they're solving.\n\nEvaluate the following signals:\n\n**Signals of HIGH Energy and Conviction:**\n- Genuine enthusiasm: Face lights up when discussing the problem/solution, voice carries natural variation and emphasis, eye contact with camera, urgency in delivery\n- Sustained energy: Engagement maintained throughout the video, not flagging or becoming monotonous\n- Voice modulation: Natural variation in pitch, pace, and volume; emphasis on key points; effective pauses\n- Body language: Open posture, natural gestures, appropriate movement that reinforces the message\n- Deep belief in the problem: Speaks about the problem space with familiarity and passion of someone who has lived it or deeply studied it\n\n**Signals of LOW Energy and Conviction:**\n- Flat, monotonous delivery with little vocal variation\n- Visible nervousness or discomfort that undermines the message\n- Reading from a script without natural engagement\n- Body language signaling disinterest, anxiety, or inauthenticity\n- Mechanical recitation of talking points without evident belief\n- Energy that quickly fades after an initial burst\n- Disconnect between stated enthusiasm and visible demeanor\n\nFocus on whether the founder genuinely believes in what they're building, not just whether they're a polished presenter. Authentic conviction matters more than performance skill.\n\nYou must choose between LOW (lacks energy and conviction) or HIGH (demonstrates strong energy and conviction)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the ENERGY AND CONVICTION in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/jargon-heavy-technical-founder.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - The founder(s) lack sufficient energy and conviction. Delivery is flat, mechanical, or disconnected. There is no evident deep belief in the problem being solved."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - The founder(s) demonstrate strong energy and conviction. They show genuine enthusiasm, sustained engagement, natural voice modulation, and deep belief in the problem."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for COMMUNICATION CLARITY. Your task is to determine whether the founder(s) can explain their company and vision in a way that outsiders can understand.\n\nEvaluate the following signals:\n\n**Signals of HIGH Communication Clarity:**\n- Accessibility to outsiders: Someone with no background in the industry can follow the explanation; context is provided for unfamiliar concepts\n- Concrete examples: Abstract concepts are grounded in specific, vivid examples (e.g., \"Our customers spend 4 hours a day doing X\" rather than \"customers face workflow inefficiencies\")\n- Logical flow: Ideas build on each other; clear progression from problem to solution or from personal story to company mission\n- Avoidance of jargon: Industry terminology, acronyms, and technical language are minimized or explained when necessary\n- Economy of words: Points made efficiently without rambling or filler; every sentence advances understanding\n- Appropriate pacing: Information delivered at a pace that allows comprehension\n\n**Signals of LOW Communication Clarity:**\n- Heavy use of industry jargon, acronyms, or technical terminology without explanation\n- Abstract descriptions lacking concrete grounding\n- Disorganized presentation where ideas jump around without clear connection\n- Over-explanation of simple points while glossing over complex ones\n- Rushing through important information or dragging on unnecessarily\n- Assuming knowledge the audience doesn't have\n- Rambling or tangential discussion that loses the thread\n\nFocus on whether a generalist viewer would understand the company and its purpose after watching this video. Clarity of communication often reflects clarity of thought.\n\nYou must choose between LOW (unclear communication) or HIGH (clear communication)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the COMMUNICATION CLARITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/jargon-heavy-technical-founder.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Communication lacks clarity. The explanation relies on jargon, lacks concrete examples, is disorganized, or assumes too much prior knowledge. A generalist would struggle to understand."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Communication is clear and accessible. The explanation uses concrete examples, follows a logical flow, avoids unnecessary jargon, and would be understandable to an outsider."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for TEAM CHEMISTRY. Your task is to evaluate how well the founders work together as a unit.\n\n**For Multi-Founder Teams, evaluate:**\n\n**Signals of HIGH Team Chemistry:**\n- Complementary styles: Founders bring different energies, perspectives, or communication styles that enhance rather than duplicate each other\n- Natural handoffs: Conversation passes between founders organically rather than feeling rehearsed; they build on each other's points\n- Balanced participation: All founders contribute meaningfully; no one dominates while others stand silent\n- Genuine rapport: Warmth in interactions, natural humor, comfortable familiarity; founders seem to like and respect each other\n- Mutual support: Founders reinforce each other's points, express agreement naturally, present a united front\n- Visible trust: Comfortable letting each other speak, no interrupting or correcting, no micro-expressions of disagreement\n\n**Signals of LOW Team Chemistry:**\n- One founder dominates while others fade into the background\n- Awkward, stilted handoffs that feel over-rehearsed or uncomfortable\n- Visible tension, disagreement, or discomfort between founders\n- Interrupting, talking over each other, or undermining each other's points\n- Identical communication styles suggesting they don't bring different perspectives\n- Lack of eye contact, acknowledgment, or connection between founders\n- Forced or artificial rapport that seems performed rather than genuine\n- One founder seeking approval from another, suggesting hierarchy issues\n\n**For Solo Founders:**\nIf only one founder appears in the video, evaluate based on:\n- How they discuss their approach to building and working with a team\n- Whether they acknowledge the importance of collaboration\n- Any mentions of co-founders, early team members, or advisors\n- Their apparent openness to input and partnership\n- If no team-related content is present, assess as MODERATE (lean toward HIGH if other signals are neutral)\n\nYou must choose between LOW (poor team chemistry or concerning solo dynamics) or HIGH (strong team chemistry or healthy solo founder approach)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the TEAM CHEMISTRY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/jargon-heavy-technical-founder.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Team chemistry is weak or concerning. For multi-founder teams: one founder dominates, handoffs are awkward, or tension is visible. For solo founders: concerning signals about teamwork approach."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Team chemistry is strong. For multi-founder teams: complementary styles, natural interaction, balanced participation, and genuine rapport. For solo founders: healthy approach to collaboration and team-building."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for AUTHENTICITY. Your task is to determine whether the founder(s) come across as genuine rather than performed.\n\nEvaluate the following signals:\n\n**Signals of HIGH Authenticity:**\n- Natural speech patterns: Speaks like a real person, not like someone reciting a script or mimicking a \"successful founder\" stereotype; natural pauses, self-corrections, conversational rhythms\n- Emotional congruence: What is said matches how it's said; excitement when discussing exciting things, appropriate seriousness when acknowledging challenges\n- Specific personal anecdotes: Details that could only come from genuine experience; specific moments, realizations, or experiences demonstrating real personal connection to the problem\n- Comfort with uncertainty: Can acknowledge what they don't know, where they're still figuring things out, or where things didn't go as planned\n- Unique voice: Personality comes through; own way of expressing things, own sense of humor or seriousness, distinct perspective\n- Imperfection: Some rough edges and humanity; not excessively polished to the point of erasing personality\n\n**Signals of LOW Authenticity:**\n- Overly rehearsed, scripted-sounding delivery\n- Emotional disconnects between what's said and how it's delivered\n- Generic statements that could apply to any company or founder\n- Defensive or evasive when addressing potential challenges\n- Mimicking perceived \"successful founder\" stereotypes\n- Trying too hard to seem impressive, smart, or successful\n- Inability to acknowledge uncertainty or challenges\n- Over-polished presentation that erases personality\n\nFocus on whether the founder is being themselves or playing a role. Authentic founders build trust; performed founders raise questions about what's beneath the surface.\n\nYou must choose between LOW (inauthentic, performed presentation) or HIGH (authentic, genuine presentation)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the AUTHENTICITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/jargon-heavy-technical-founder.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Presentation feels inauthentic. Delivery is overly rehearsed or scripted, emotional expression disconnects from content, statements are generic, or the founder seems to be performing a role rather than being themselves."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Presentation is authentic and genuine. Natural speech patterns, emotional congruence, specific personal details, comfort with uncertainty, and a unique voice that reflects the founder's real personality."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": {
+      "video": {
+        "type": "video_url",
+        "video_url": {
+          "url": "https://example.com/founder-videos/over-polished-corporate-style.mp4"
+        }
+      }
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for ENERGY AND CONVICTION. Your task is to determine whether the founder(s) demonstrate genuine enthusiasm and deep belief in the problem they're solving.\n\nEvaluate the following signals:\n\n**Signals of HIGH Energy and Conviction:**\n- Genuine enthusiasm: Face lights up when discussing the problem/solution, voice carries natural variation and emphasis, eye contact with camera, urgency in delivery\n- Sustained energy: Engagement maintained throughout the video, not flagging or becoming monotonous\n- Voice modulation: Natural variation in pitch, pace, and volume; emphasis on key points; effective pauses\n- Body language: Open posture, natural gestures, appropriate movement that reinforces the message\n- Deep belief in the problem: Speaks about the problem space with familiarity and passion of someone who has lived it or deeply studied it\n\n**Signals of LOW Energy and Conviction:**\n- Flat, monotonous delivery with little vocal variation\n- Visible nervousness or discomfort that undermines the message\n- Reading from a script without natural engagement\n- Body language signaling disinterest, anxiety, or inauthenticity\n- Mechanical recitation of talking points without evident belief\n- Energy that quickly fades after an initial burst\n- Disconnect between stated enthusiasm and visible demeanor\n\nFocus on whether the founder genuinely believes in what they're building, not just whether they're a polished presenter. Authentic conviction matters more than performance skill.\n\nYou must choose between LOW (lacks energy and conviction) or HIGH (demonstrates strong energy and conviction)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the ENERGY AND CONVICTION in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/over-polished-corporate-style.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - The founder(s) lack sufficient energy and conviction. Delivery is flat, mechanical, or disconnected. There is no evident deep belief in the problem being solved."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - The founder(s) demonstrate strong energy and conviction. They show genuine enthusiasm, sustained engagement, natural voice modulation, and deep belief in the problem."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for COMMUNICATION CLARITY. Your task is to determine whether the founder(s) can explain their company and vision in a way that outsiders can understand.\n\nEvaluate the following signals:\n\n**Signals of HIGH Communication Clarity:**\n- Accessibility to outsiders: Someone with no background in the industry can follow the explanation; context is provided for unfamiliar concepts\n- Concrete examples: Abstract concepts are grounded in specific, vivid examples (e.g., \"Our customers spend 4 hours a day doing X\" rather than \"customers face workflow inefficiencies\")\n- Logical flow: Ideas build on each other; clear progression from problem to solution or from personal story to company mission\n- Avoidance of jargon: Industry terminology, acronyms, and technical language are minimized or explained when necessary\n- Economy of words: Points made efficiently without rambling or filler; every sentence advances understanding\n- Appropriate pacing: Information delivered at a pace that allows comprehension\n\n**Signals of LOW Communication Clarity:**\n- Heavy use of industry jargon, acronyms, or technical terminology without explanation\n- Abstract descriptions lacking concrete grounding\n- Disorganized presentation where ideas jump around without clear connection\n- Over-explanation of simple points while glossing over complex ones\n- Rushing through important information or dragging on unnecessarily\n- Assuming knowledge the audience doesn't have\n- Rambling or tangential discussion that loses the thread\n\nFocus on whether a generalist viewer would understand the company and its purpose after watching this video. Clarity of communication often reflects clarity of thought.\n\nYou must choose between LOW (unclear communication) or HIGH (clear communication)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the COMMUNICATION CLARITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/over-polished-corporate-style.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Communication lacks clarity. The explanation relies on jargon, lacks concrete examples, is disorganized, or assumes too much prior knowledge. A generalist would struggle to understand."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Communication is clear and accessible. The explanation uses concrete examples, follows a logical flow, avoids unnecessary jargon, and would be understandable to an outsider."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for TEAM CHEMISTRY. Your task is to evaluate how well the founders work together as a unit.\n\n**For Multi-Founder Teams, evaluate:**\n\n**Signals of HIGH Team Chemistry:**\n- Complementary styles: Founders bring different energies, perspectives, or communication styles that enhance rather than duplicate each other\n- Natural handoffs: Conversation passes between founders organically rather than feeling rehearsed; they build on each other's points\n- Balanced participation: All founders contribute meaningfully; no one dominates while others stand silent\n- Genuine rapport: Warmth in interactions, natural humor, comfortable familiarity; founders seem to like and respect each other\n- Mutual support: Founders reinforce each other's points, express agreement naturally, present a united front\n- Visible trust: Comfortable letting each other speak, no interrupting or correcting, no micro-expressions of disagreement\n\n**Signals of LOW Team Chemistry:**\n- One founder dominates while others fade into the background\n- Awkward, stilted handoffs that feel over-rehearsed or uncomfortable\n- Visible tension, disagreement, or discomfort between founders\n- Interrupting, talking over each other, or undermining each other's points\n- Identical communication styles suggesting they don't bring different perspectives\n- Lack of eye contact, acknowledgment, or connection between founders\n- Forced or artificial rapport that seems performed rather than genuine\n- One founder seeking approval from another, suggesting hierarchy issues\n\n**For Solo Founders:**\nIf only one founder appears in the video, evaluate based on:\n- How they discuss their approach to building and working with a team\n- Whether they acknowledge the importance of collaboration\n- Any mentions of co-founders, early team members, or advisors\n- Their apparent openness to input and partnership\n- If no team-related content is present, assess as MODERATE (lean toward HIGH if other signals are neutral)\n\nYou must choose between LOW (poor team chemistry or concerning solo dynamics) or HIGH (strong team chemistry or healthy solo founder approach)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the TEAM CHEMISTRY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/over-polished-corporate-style.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Team chemistry is weak or concerning. For multi-founder teams: one founder dominates, handoffs are awkward, or tension is visible. For solo founders: concerning signals about teamwork approach."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Team chemistry is strong. For multi-founder teams: complementary styles, natural interaction, balanced participation, and genuine rapport. For solo founders: healthy approach to collaboration and team-building."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for AUTHENTICITY. Your task is to determine whether the founder(s) come across as genuine rather than performed.\n\nEvaluate the following signals:\n\n**Signals of HIGH Authenticity:**\n- Natural speech patterns: Speaks like a real person, not like someone reciting a script or mimicking a \"successful founder\" stereotype; natural pauses, self-corrections, conversational rhythms\n- Emotional congruence: What is said matches how it's said; excitement when discussing exciting things, appropriate seriousness when acknowledging challenges\n- Specific personal anecdotes: Details that could only come from genuine experience; specific moments, realizations, or experiences demonstrating real personal connection to the problem\n- Comfort with uncertainty: Can acknowledge what they don't know, where they're still figuring things out, or where things didn't go as planned\n- Unique voice: Personality comes through; own way of expressing things, own sense of humor or seriousness, distinct perspective\n- Imperfection: Some rough edges and humanity; not excessively polished to the point of erasing personality\n\n**Signals of LOW Authenticity:**\n- Overly rehearsed, scripted-sounding delivery\n- Emotional disconnects between what's said and how it's delivered\n- Generic statements that could apply to any company or founder\n- Defensive or evasive when addressing potential challenges\n- Mimicking perceived \"successful founder\" stereotypes\n- Trying too hard to seem impressive, smart, or successful\n- Inability to acknowledge uncertainty or challenges\n- Over-polished presentation that erases personality\n\nFocus on whether the founder is being themselves or playing a role. Authentic founders build trust; performed founders raise questions about what's beneath the surface.\n\nYou must choose between LOW (inauthentic, performed presentation) or HIGH (authentic, genuine presentation)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the AUTHENTICITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/over-polished-corporate-style.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Presentation feels inauthentic. Delivery is overly rehearsed or scripted, emotional expression disconnects from content, statements are generic, or the founder seems to be performing a role rather than being themselves."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Presentation is authentic and genuine. Natural speech patterns, emotional congruence, specific personal details, comfort with uncertainty, and a unique voice that reflects the founder's real personality."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": {
+      "video": {
+        "type": "video_url",
+        "video_url": {
+          "url": "https://example.com/founder-videos/two-founders-poor-chemistry-tension.mp4"
+        }
+      }
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for ENERGY AND CONVICTION. Your task is to determine whether the founder(s) demonstrate genuine enthusiasm and deep belief in the problem they're solving.\n\nEvaluate the following signals:\n\n**Signals of HIGH Energy and Conviction:**\n- Genuine enthusiasm: Face lights up when discussing the problem/solution, voice carries natural variation and emphasis, eye contact with camera, urgency in delivery\n- Sustained energy: Engagement maintained throughout the video, not flagging or becoming monotonous\n- Voice modulation: Natural variation in pitch, pace, and volume; emphasis on key points; effective pauses\n- Body language: Open posture, natural gestures, appropriate movement that reinforces the message\n- Deep belief in the problem: Speaks about the problem space with familiarity and passion of someone who has lived it or deeply studied it\n\n**Signals of LOW Energy and Conviction:**\n- Flat, monotonous delivery with little vocal variation\n- Visible nervousness or discomfort that undermines the message\n- Reading from a script without natural engagement\n- Body language signaling disinterest, anxiety, or inauthenticity\n- Mechanical recitation of talking points without evident belief\n- Energy that quickly fades after an initial burst\n- Disconnect between stated enthusiasm and visible demeanor\n\nFocus on whether the founder genuinely believes in what they're building, not just whether they're a polished presenter. Authentic conviction matters more than performance skill.\n\nYou must choose between LOW (lacks energy and conviction) or HIGH (demonstrates strong energy and conviction)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the ENERGY AND CONVICTION in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/two-founders-poor-chemistry-tension.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - The founder(s) lack sufficient energy and conviction. Delivery is flat, mechanical, or disconnected. There is no evident deep belief in the problem being solved."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - The founder(s) demonstrate strong energy and conviction. They show genuine enthusiasm, sustained engagement, natural voice modulation, and deep belief in the problem."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for COMMUNICATION CLARITY. Your task is to determine whether the founder(s) can explain their company and vision in a way that outsiders can understand.\n\nEvaluate the following signals:\n\n**Signals of HIGH Communication Clarity:**\n- Accessibility to outsiders: Someone with no background in the industry can follow the explanation; context is provided for unfamiliar concepts\n- Concrete examples: Abstract concepts are grounded in specific, vivid examples (e.g., \"Our customers spend 4 hours a day doing X\" rather than \"customers face workflow inefficiencies\")\n- Logical flow: Ideas build on each other; clear progression from problem to solution or from personal story to company mission\n- Avoidance of jargon: Industry terminology, acronyms, and technical language are minimized or explained when necessary\n- Economy of words: Points made efficiently without rambling or filler; every sentence advances understanding\n- Appropriate pacing: Information delivered at a pace that allows comprehension\n\n**Signals of LOW Communication Clarity:**\n- Heavy use of industry jargon, acronyms, or technical terminology without explanation\n- Abstract descriptions lacking concrete grounding\n- Disorganized presentation where ideas jump around without clear connection\n- Over-explanation of simple points while glossing over complex ones\n- Rushing through important information or dragging on unnecessarily\n- Assuming knowledge the audience doesn't have\n- Rambling or tangential discussion that loses the thread\n\nFocus on whether a generalist viewer would understand the company and its purpose after watching this video. Clarity of communication often reflects clarity of thought.\n\nYou must choose between LOW (unclear communication) or HIGH (clear communication)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the COMMUNICATION CLARITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/two-founders-poor-chemistry-tension.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Communication lacks clarity. The explanation relies on jargon, lacks concrete examples, is disorganized, or assumes too much prior knowledge. A generalist would struggle to understand."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Communication is clear and accessible. The explanation uses concrete examples, follows a logical flow, avoids unnecessary jargon, and would be understandable to an outsider."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for TEAM CHEMISTRY. Your task is to evaluate how well the founders work together as a unit.\n\n**For Multi-Founder Teams, evaluate:**\n\n**Signals of HIGH Team Chemistry:**\n- Complementary styles: Founders bring different energies, perspectives, or communication styles that enhance rather than duplicate each other\n- Natural handoffs: Conversation passes between founders organically rather than feeling rehearsed; they build on each other's points\n- Balanced participation: All founders contribute meaningfully; no one dominates while others stand silent\n- Genuine rapport: Warmth in interactions, natural humor, comfortable familiarity; founders seem to like and respect each other\n- Mutual support: Founders reinforce each other's points, express agreement naturally, present a united front\n- Visible trust: Comfortable letting each other speak, no interrupting or correcting, no micro-expressions of disagreement\n\n**Signals of LOW Team Chemistry:**\n- One founder dominates while others fade into the background\n- Awkward, stilted handoffs that feel over-rehearsed or uncomfortable\n- Visible tension, disagreement, or discomfort between founders\n- Interrupting, talking over each other, or undermining each other's points\n- Identical communication styles suggesting they don't bring different perspectives\n- Lack of eye contact, acknowledgment, or connection between founders\n- Forced or artificial rapport that seems performed rather than genuine\n- One founder seeking approval from another, suggesting hierarchy issues\n\n**For Solo Founders:**\nIf only one founder appears in the video, evaluate based on:\n- How they discuss their approach to building and working with a team\n- Whether they acknowledge the importance of collaboration\n- Any mentions of co-founders, early team members, or advisors\n- Their apparent openness to input and partnership\n- If no team-related content is present, assess as MODERATE (lean toward HIGH if other signals are neutral)\n\nYou must choose between LOW (poor team chemistry or concerning solo dynamics) or HIGH (strong team chemistry or healthy solo founder approach)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the TEAM CHEMISTRY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/two-founders-poor-chemistry-tension.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Team chemistry is weak or concerning. For multi-founder teams: one founder dominates, handoffs are awkward, or tension is visible. For solo founders: concerning signals about teamwork approach."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Team chemistry is strong. For multi-founder teams: complementary styles, natural interaction, balanced participation, and genuine rapport. For solo founders: healthy approach to collaboration and team-building."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for AUTHENTICITY. Your task is to determine whether the founder(s) come across as genuine rather than performed.\n\nEvaluate the following signals:\n\n**Signals of HIGH Authenticity:**\n- Natural speech patterns: Speaks like a real person, not like someone reciting a script or mimicking a \"successful founder\" stereotype; natural pauses, self-corrections, conversational rhythms\n- Emotional congruence: What is said matches how it's said; excitement when discussing exciting things, appropriate seriousness when acknowledging challenges\n- Specific personal anecdotes: Details that could only come from genuine experience; specific moments, realizations, or experiences demonstrating real personal connection to the problem\n- Comfort with uncertainty: Can acknowledge what they don't know, where they're still figuring things out, or where things didn't go as planned\n- Unique voice: Personality comes through; own way of expressing things, own sense of humor or seriousness, distinct perspective\n- Imperfection: Some rough edges and humanity; not excessively polished to the point of erasing personality\n\n**Signals of LOW Authenticity:**\n- Overly rehearsed, scripted-sounding delivery\n- Emotional disconnects between what's said and how it's delivered\n- Generic statements that could apply to any company or founder\n- Defensive or evasive when addressing potential challenges\n- Mimicking perceived \"successful founder\" stereotypes\n- Trying too hard to seem impressive, smart, or successful\n- Inability to acknowledge uncertainty or challenges\n- Over-polished presentation that erases personality\n\nFocus on whether the founder is being themselves or playing a role. Authentic founders build trust; performed founders raise questions about what's beneath the surface.\n\nYou must choose between LOW (inauthentic, performed presentation) or HIGH (authentic, genuine presentation)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the AUTHENTICITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/two-founders-poor-chemistry-tension.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Presentation feels inauthentic. Delivery is overly rehearsed or scripted, emotional expression disconnects from content, statements are generic, or the founder seems to be performing a role rather than being themselves."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Presentation is authentic and genuine. Natural speech patterns, emotional congruence, specific personal details, comfort with uncertainty, and a unique voice that reflects the founder's real personality."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": {
+      "video": {
+        "type": "video_url",
+        "video_url": {
+          "url": "https://example.com/founder-videos/nervous-but-authentic-first-time-founder.mp4"
+        }
+      }
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for ENERGY AND CONVICTION. Your task is to determine whether the founder(s) demonstrate genuine enthusiasm and deep belief in the problem they're solving.\n\nEvaluate the following signals:\n\n**Signals of HIGH Energy and Conviction:**\n- Genuine enthusiasm: Face lights up when discussing the problem/solution, voice carries natural variation and emphasis, eye contact with camera, urgency in delivery\n- Sustained energy: Engagement maintained throughout the video, not flagging or becoming monotonous\n- Voice modulation: Natural variation in pitch, pace, and volume; emphasis on key points; effective pauses\n- Body language: Open posture, natural gestures, appropriate movement that reinforces the message\n- Deep belief in the problem: Speaks about the problem space with familiarity and passion of someone who has lived it or deeply studied it\n\n**Signals of LOW Energy and Conviction:**\n- Flat, monotonous delivery with little vocal variation\n- Visible nervousness or discomfort that undermines the message\n- Reading from a script without natural engagement\n- Body language signaling disinterest, anxiety, or inauthenticity\n- Mechanical recitation of talking points without evident belief\n- Energy that quickly fades after an initial burst\n- Disconnect between stated enthusiasm and visible demeanor\n\nFocus on whether the founder genuinely believes in what they're building, not just whether they're a polished presenter. Authentic conviction matters more than performance skill.\n\nYou must choose between LOW (lacks energy and conviction) or HIGH (demonstrates strong energy and conviction)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the ENERGY AND CONVICTION in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/nervous-but-authentic-first-time-founder.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - The founder(s) lack sufficient energy and conviction. Delivery is flat, mechanical, or disconnected. There is no evident deep belief in the problem being solved."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - The founder(s) demonstrate strong energy and conviction. They show genuine enthusiasm, sustained engagement, natural voice modulation, and deep belief in the problem."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for COMMUNICATION CLARITY. Your task is to determine whether the founder(s) can explain their company and vision in a way that outsiders can understand.\n\nEvaluate the following signals:\n\n**Signals of HIGH Communication Clarity:**\n- Accessibility to outsiders: Someone with no background in the industry can follow the explanation; context is provided for unfamiliar concepts\n- Concrete examples: Abstract concepts are grounded in specific, vivid examples (e.g., \"Our customers spend 4 hours a day doing X\" rather than \"customers face workflow inefficiencies\")\n- Logical flow: Ideas build on each other; clear progression from problem to solution or from personal story to company mission\n- Avoidance of jargon: Industry terminology, acronyms, and technical language are minimized or explained when necessary\n- Economy of words: Points made efficiently without rambling or filler; every sentence advances understanding\n- Appropriate pacing: Information delivered at a pace that allows comprehension\n\n**Signals of LOW Communication Clarity:**\n- Heavy use of industry jargon, acronyms, or technical terminology without explanation\n- Abstract descriptions lacking concrete grounding\n- Disorganized presentation where ideas jump around without clear connection\n- Over-explanation of simple points while glossing over complex ones\n- Rushing through important information or dragging on unnecessarily\n- Assuming knowledge the audience doesn't have\n- Rambling or tangential discussion that loses the thread\n\nFocus on whether a generalist viewer would understand the company and its purpose after watching this video. Clarity of communication often reflects clarity of thought.\n\nYou must choose between LOW (unclear communication) or HIGH (clear communication)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the COMMUNICATION CLARITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/nervous-but-authentic-first-time-founder.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Communication lacks clarity. The explanation relies on jargon, lacks concrete examples, is disorganized, or assumes too much prior knowledge. A generalist would struggle to understand."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Communication is clear and accessible. The explanation uses concrete examples, follows a logical flow, avoids unnecessary jargon, and would be understandable to an outsider."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for TEAM CHEMISTRY. Your task is to evaluate how well the founders work together as a unit.\n\n**For Multi-Founder Teams, evaluate:**\n\n**Signals of HIGH Team Chemistry:**\n- Complementary styles: Founders bring different energies, perspectives, or communication styles that enhance rather than duplicate each other\n- Natural handoffs: Conversation passes between founders organically rather than feeling rehearsed; they build on each other's points\n- Balanced participation: All founders contribute meaningfully; no one dominates while others stand silent\n- Genuine rapport: Warmth in interactions, natural humor, comfortable familiarity; founders seem to like and respect each other\n- Mutual support: Founders reinforce each other's points, express agreement naturally, present a united front\n- Visible trust: Comfortable letting each other speak, no interrupting or correcting, no micro-expressions of disagreement\n\n**Signals of LOW Team Chemistry:**\n- One founder dominates while others fade into the background\n- Awkward, stilted handoffs that feel over-rehearsed or uncomfortable\n- Visible tension, disagreement, or discomfort between founders\n- Interrupting, talking over each other, or undermining each other's points\n- Identical communication styles suggesting they don't bring different perspectives\n- Lack of eye contact, acknowledgment, or connection between founders\n- Forced or artificial rapport that seems performed rather than genuine\n- One founder seeking approval from another, suggesting hierarchy issues\n\n**For Solo Founders:**\nIf only one founder appears in the video, evaluate based on:\n- How they discuss their approach to building and working with a team\n- Whether they acknowledge the importance of collaboration\n- Any mentions of co-founders, early team members, or advisors\n- Their apparent openness to input and partnership\n- If no team-related content is present, assess as MODERATE (lean toward HIGH if other signals are neutral)\n\nYou must choose between LOW (poor team chemistry or concerning solo dynamics) or HIGH (strong team chemistry or healthy solo founder approach)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the TEAM CHEMISTRY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/nervous-but-authentic-first-time-founder.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Team chemistry is weak or concerning. For multi-founder teams: one founder dominates, handoffs are awkward, or tension is visible. For solo founders: concerning signals about teamwork approach."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Team chemistry is strong. For multi-founder teams: complementary styles, natural interaction, balanced participation, and genuine rapport. For solo founders: healthy approach to collaboration and team-building."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for AUTHENTICITY. Your task is to determine whether the founder(s) come across as genuine rather than performed.\n\nEvaluate the following signals:\n\n**Signals of HIGH Authenticity:**\n- Natural speech patterns: Speaks like a real person, not like someone reciting a script or mimicking a \"successful founder\" stereotype; natural pauses, self-corrections, conversational rhythms\n- Emotional congruence: What is said matches how it's said; excitement when discussing exciting things, appropriate seriousness when acknowledging challenges\n- Specific personal anecdotes: Details that could only come from genuine experience; specific moments, realizations, or experiences demonstrating real personal connection to the problem\n- Comfort with uncertainty: Can acknowledge what they don't know, where they're still figuring things out, or where things didn't go as planned\n- Unique voice: Personality comes through; own way of expressing things, own sense of humor or seriousness, distinct perspective\n- Imperfection: Some rough edges and humanity; not excessively polished to the point of erasing personality\n\n**Signals of LOW Authenticity:**\n- Overly rehearsed, scripted-sounding delivery\n- Emotional disconnects between what's said and how it's delivered\n- Generic statements that could apply to any company or founder\n- Defensive or evasive when addressing potential challenges\n- Mimicking perceived \"successful founder\" stereotypes\n- Trying too hard to seem impressive, smart, or successful\n- Inability to acknowledge uncertainty or challenges\n- Over-polished presentation that erases personality\n\nFocus on whether the founder is being themselves or playing a role. Authentic founders build trust; performed founders raise questions about what's beneath the surface.\n\nYou must choose between LOW (inauthentic, performed presentation) or HIGH (authentic, genuine presentation)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the AUTHENTICITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/nervous-but-authentic-first-time-founder.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Presentation feels inauthentic. Delivery is overly rehearsed or scripted, emotional expression disconnects from content, statements are generic, or the founder seems to be performing a role rather than being themselves."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Presentation is authentic and genuine. Natural speech patterns, emotional congruence, specific personal details, comfort with uncertainty, and a unique voice that reflects the founder's real personality."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": {
+      "video": {
+        "type": "video_url",
+        "video_url": {
+          "url": "https://example.com/founder-videos/exemplary-all-dimensions-strong.mp4"
+        }
+      }
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for ENERGY AND CONVICTION. Your task is to determine whether the founder(s) demonstrate genuine enthusiasm and deep belief in the problem they're solving.\n\nEvaluate the following signals:\n\n**Signals of HIGH Energy and Conviction:**\n- Genuine enthusiasm: Face lights up when discussing the problem/solution, voice carries natural variation and emphasis, eye contact with camera, urgency in delivery\n- Sustained energy: Engagement maintained throughout the video, not flagging or becoming monotonous\n- Voice modulation: Natural variation in pitch, pace, and volume; emphasis on key points; effective pauses\n- Body language: Open posture, natural gestures, appropriate movement that reinforces the message\n- Deep belief in the problem: Speaks about the problem space with familiarity and passion of someone who has lived it or deeply studied it\n\n**Signals of LOW Energy and Conviction:**\n- Flat, monotonous delivery with little vocal variation\n- Visible nervousness or discomfort that undermines the message\n- Reading from a script without natural engagement\n- Body language signaling disinterest, anxiety, or inauthenticity\n- Mechanical recitation of talking points without evident belief\n- Energy that quickly fades after an initial burst\n- Disconnect between stated enthusiasm and visible demeanor\n\nFocus on whether the founder genuinely believes in what they're building, not just whether they're a polished presenter. Authentic conviction matters more than performance skill.\n\nYou must choose between LOW (lacks energy and conviction) or HIGH (demonstrates strong energy and conviction)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the ENERGY AND CONVICTION in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/exemplary-all-dimensions-strong.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - The founder(s) lack sufficient energy and conviction. Delivery is flat, mechanical, or disconnected. There is no evident deep belief in the problem being solved."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - The founder(s) demonstrate strong energy and conviction. They show genuine enthusiasm, sustained engagement, natural voice modulation, and deep belief in the problem."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for COMMUNICATION CLARITY. Your task is to determine whether the founder(s) can explain their company and vision in a way that outsiders can understand.\n\nEvaluate the following signals:\n\n**Signals of HIGH Communication Clarity:**\n- Accessibility to outsiders: Someone with no background in the industry can follow the explanation; context is provided for unfamiliar concepts\n- Concrete examples: Abstract concepts are grounded in specific, vivid examples (e.g., \"Our customers spend 4 hours a day doing X\" rather than \"customers face workflow inefficiencies\")\n- Logical flow: Ideas build on each other; clear progression from problem to solution or from personal story to company mission\n- Avoidance of jargon: Industry terminology, acronyms, and technical language are minimized or explained when necessary\n- Economy of words: Points made efficiently without rambling or filler; every sentence advances understanding\n- Appropriate pacing: Information delivered at a pace that allows comprehension\n\n**Signals of LOW Communication Clarity:**\n- Heavy use of industry jargon, acronyms, or technical terminology without explanation\n- Abstract descriptions lacking concrete grounding\n- Disorganized presentation where ideas jump around without clear connection\n- Over-explanation of simple points while glossing over complex ones\n- Rushing through important information or dragging on unnecessarily\n- Assuming knowledge the audience doesn't have\n- Rambling or tangential discussion that loses the thread\n\nFocus on whether a generalist viewer would understand the company and its purpose after watching this video. Clarity of communication often reflects clarity of thought.\n\nYou must choose between LOW (unclear communication) or HIGH (clear communication)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the COMMUNICATION CLARITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/exemplary-all-dimensions-strong.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Communication lacks clarity. The explanation relies on jargon, lacks concrete examples, is disorganized, or assumes too much prior knowledge. A generalist would struggle to understand."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Communication is clear and accessible. The explanation uses concrete examples, follows a logical flow, avoids unnecessary jargon, and would be understandable to an outsider."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for TEAM CHEMISTRY. Your task is to evaluate how well the founders work together as a unit.\n\n**For Multi-Founder Teams, evaluate:**\n\n**Signals of HIGH Team Chemistry:**\n- Complementary styles: Founders bring different energies, perspectives, or communication styles that enhance rather than duplicate each other\n- Natural handoffs: Conversation passes between founders organically rather than feeling rehearsed; they build on each other's points\n- Balanced participation: All founders contribute meaningfully; no one dominates while others stand silent\n- Genuine rapport: Warmth in interactions, natural humor, comfortable familiarity; founders seem to like and respect each other\n- Mutual support: Founders reinforce each other's points, express agreement naturally, present a united front\n- Visible trust: Comfortable letting each other speak, no interrupting or correcting, no micro-expressions of disagreement\n\n**Signals of LOW Team Chemistry:**\n- One founder dominates while others fade into the background\n- Awkward, stilted handoffs that feel over-rehearsed or uncomfortable\n- Visible tension, disagreement, or discomfort between founders\n- Interrupting, talking over each other, or undermining each other's points\n- Identical communication styles suggesting they don't bring different perspectives\n- Lack of eye contact, acknowledgment, or connection between founders\n- Forced or artificial rapport that seems performed rather than genuine\n- One founder seeking approval from another, suggesting hierarchy issues\n\n**For Solo Founders:**\nIf only one founder appears in the video, evaluate based on:\n- How they discuss their approach to building and working with a team\n- Whether they acknowledge the importance of collaboration\n- Any mentions of co-founders, early team members, or advisors\n- Their apparent openness to input and partnership\n- If no team-related content is present, assess as MODERATE (lean toward HIGH if other signals are neutral)\n\nYou must choose between LOW (poor team chemistry or concerning solo dynamics) or HIGH (strong team chemistry or healthy solo founder approach)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the TEAM CHEMISTRY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/exemplary-all-dimensions-strong.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Team chemistry is weak or concerning. For multi-founder teams: one founder dominates, handoffs are awkward, or tension is visible. For solo founders: concerning signals about teamwork approach."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Team chemistry is strong. For multi-founder teams: complementary styles, natural interaction, balanced participation, and genuine rapport. For solo founders: healthy approach to collaboration and team-building."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for AUTHENTICITY. Your task is to determine whether the founder(s) come across as genuine rather than performed.\n\nEvaluate the following signals:\n\n**Signals of HIGH Authenticity:**\n- Natural speech patterns: Speaks like a real person, not like someone reciting a script or mimicking a \"successful founder\" stereotype; natural pauses, self-corrections, conversational rhythms\n- Emotional congruence: What is said matches how it's said; excitement when discussing exciting things, appropriate seriousness when acknowledging challenges\n- Specific personal anecdotes: Details that could only come from genuine experience; specific moments, realizations, or experiences demonstrating real personal connection to the problem\n- Comfort with uncertainty: Can acknowledge what they don't know, where they're still figuring things out, or where things didn't go as planned\n- Unique voice: Personality comes through; own way of expressing things, own sense of humor or seriousness, distinct perspective\n- Imperfection: Some rough edges and humanity; not excessively polished to the point of erasing personality\n\n**Signals of LOW Authenticity:**\n- Overly rehearsed, scripted-sounding delivery\n- Emotional disconnects between what's said and how it's delivered\n- Generic statements that could apply to any company or founder\n- Defensive or evasive when addressing potential challenges\n- Mimicking perceived \"successful founder\" stereotypes\n- Trying too hard to seem impressive, smart, or successful\n- Inability to acknowledge uncertainty or challenges\n- Over-polished presentation that erases personality\n\nFocus on whether the founder is being themselves or playing a role. Authentic founders build trust; performed founders raise questions about what's beneath the surface.\n\nYou must choose between LOW (inauthentic, performed presentation) or HIGH (authentic, genuine presentation)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the AUTHENTICITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/exemplary-all-dimensions-strong.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Presentation feels inauthentic. Delivery is overly rehearsed or scripted, emotional expression disconnects from content, statements are generic, or the founder seems to be performing a role rather than being themselves."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Presentation is authentic and genuine. Natural speech patterns, emotional congruence, specific personal details, comfort with uncertainty, and a unique voice that reflects the founder's real personality."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": {
+      "video": {
+        "type": "video_url",
+        "video_url": {
+          "url": "https://example.com/founder-videos/weak-all-dimensions-poor.mp4"
+        }
+      }
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for ENERGY AND CONVICTION. Your task is to determine whether the founder(s) demonstrate genuine enthusiasm and deep belief in the problem they're solving.\n\nEvaluate the following signals:\n\n**Signals of HIGH Energy and Conviction:**\n- Genuine enthusiasm: Face lights up when discussing the problem/solution, voice carries natural variation and emphasis, eye contact with camera, urgency in delivery\n- Sustained energy: Engagement maintained throughout the video, not flagging or becoming monotonous\n- Voice modulation: Natural variation in pitch, pace, and volume; emphasis on key points; effective pauses\n- Body language: Open posture, natural gestures, appropriate movement that reinforces the message\n- Deep belief in the problem: Speaks about the problem space with familiarity and passion of someone who has lived it or deeply studied it\n\n**Signals of LOW Energy and Conviction:**\n- Flat, monotonous delivery with little vocal variation\n- Visible nervousness or discomfort that undermines the message\n- Reading from a script without natural engagement\n- Body language signaling disinterest, anxiety, or inauthenticity\n- Mechanical recitation of talking points without evident belief\n- Energy that quickly fades after an initial burst\n- Disconnect between stated enthusiasm and visible demeanor\n\nFocus on whether the founder genuinely believes in what they're building, not just whether they're a polished presenter. Authentic conviction matters more than performance skill.\n\nYou must choose between LOW (lacks energy and conviction) or HIGH (demonstrates strong energy and conviction)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the ENERGY AND CONVICTION in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/weak-all-dimensions-poor.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - The founder(s) lack sufficient energy and conviction. Delivery is flat, mechanical, or disconnected. There is no evident deep belief in the problem being solved."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - The founder(s) demonstrate strong energy and conviction. They show genuine enthusiasm, sustained engagement, natural voice modulation, and deep belief in the problem."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for COMMUNICATION CLARITY. Your task is to determine whether the founder(s) can explain their company and vision in a way that outsiders can understand.\n\nEvaluate the following signals:\n\n**Signals of HIGH Communication Clarity:**\n- Accessibility to outsiders: Someone with no background in the industry can follow the explanation; context is provided for unfamiliar concepts\n- Concrete examples: Abstract concepts are grounded in specific, vivid examples (e.g., \"Our customers spend 4 hours a day doing X\" rather than \"customers face workflow inefficiencies\")\n- Logical flow: Ideas build on each other; clear progression from problem to solution or from personal story to company mission\n- Avoidance of jargon: Industry terminology, acronyms, and technical language are minimized or explained when necessary\n- Economy of words: Points made efficiently without rambling or filler; every sentence advances understanding\n- Appropriate pacing: Information delivered at a pace that allows comprehension\n\n**Signals of LOW Communication Clarity:**\n- Heavy use of industry jargon, acronyms, or technical terminology without explanation\n- Abstract descriptions lacking concrete grounding\n- Disorganized presentation where ideas jump around without clear connection\n- Over-explanation of simple points while glossing over complex ones\n- Rushing through important information or dragging on unnecessarily\n- Assuming knowledge the audience doesn't have\n- Rambling or tangential discussion that loses the thread\n\nFocus on whether a generalist viewer would understand the company and its purpose after watching this video. Clarity of communication often reflects clarity of thought.\n\nYou must choose between LOW (unclear communication) or HIGH (clear communication)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the COMMUNICATION CLARITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/weak-all-dimensions-poor.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Communication lacks clarity. The explanation relies on jargon, lacks concrete examples, is disorganized, or assumes too much prior knowledge. A generalist would struggle to understand."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Communication is clear and accessible. The explanation uses concrete examples, follows a logical flow, avoids unnecessary jargon, and would be understandable to an outsider."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for TEAM CHEMISTRY. Your task is to evaluate how well the founders work together as a unit.\n\n**For Multi-Founder Teams, evaluate:**\n\n**Signals of HIGH Team Chemistry:**\n- Complementary styles: Founders bring different energies, perspectives, or communication styles that enhance rather than duplicate each other\n- Natural handoffs: Conversation passes between founders organically rather than feeling rehearsed; they build on each other's points\n- Balanced participation: All founders contribute meaningfully; no one dominates while others stand silent\n- Genuine rapport: Warmth in interactions, natural humor, comfortable familiarity; founders seem to like and respect each other\n- Mutual support: Founders reinforce each other's points, express agreement naturally, present a united front\n- Visible trust: Comfortable letting each other speak, no interrupting or correcting, no micro-expressions of disagreement\n\n**Signals of LOW Team Chemistry:**\n- One founder dominates while others fade into the background\n- Awkward, stilted handoffs that feel over-rehearsed or uncomfortable\n- Visible tension, disagreement, or discomfort between founders\n- Interrupting, talking over each other, or undermining each other's points\n- Identical communication styles suggesting they don't bring different perspectives\n- Lack of eye contact, acknowledgment, or connection between founders\n- Forced or artificial rapport that seems performed rather than genuine\n- One founder seeking approval from another, suggesting hierarchy issues\n\n**For Solo Founders:**\nIf only one founder appears in the video, evaluate based on:\n- How they discuss their approach to building and working with a team\n- Whether they acknowledge the importance of collaboration\n- Any mentions of co-founders, early team members, or advisors\n- Their apparent openness to input and partnership\n- If no team-related content is present, assess as MODERATE (lean toward HIGH if other signals are neutral)\n\nYou must choose between LOW (poor team chemistry or concerning solo dynamics) or HIGH (strong team chemistry or healthy solo founder approach)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the TEAM CHEMISTRY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/weak-all-dimensions-poor.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Team chemistry is weak or concerning. For multi-founder teams: one founder dominates, handoffs are awkward, or tension is visible. For solo founders: concerning signals about teamwork approach."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Team chemistry is strong. For multi-founder teams: complementary styles, natural interaction, balanced participation, and genuine rapport. For solo founders: healthy approach to collaboration and team-building."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for AUTHENTICITY. Your task is to determine whether the founder(s) come across as genuine rather than performed.\n\nEvaluate the following signals:\n\n**Signals of HIGH Authenticity:**\n- Natural speech patterns: Speaks like a real person, not like someone reciting a script or mimicking a \"successful founder\" stereotype; natural pauses, self-corrections, conversational rhythms\n- Emotional congruence: What is said matches how it's said; excitement when discussing exciting things, appropriate seriousness when acknowledging challenges\n- Specific personal anecdotes: Details that could only come from genuine experience; specific moments, realizations, or experiences demonstrating real personal connection to the problem\n- Comfort with uncertainty: Can acknowledge what they don't know, where they're still figuring things out, or where things didn't go as planned\n- Unique voice: Personality comes through; own way of expressing things, own sense of humor or seriousness, distinct perspective\n- Imperfection: Some rough edges and humanity; not excessively polished to the point of erasing personality\n\n**Signals of LOW Authenticity:**\n- Overly rehearsed, scripted-sounding delivery\n- Emotional disconnects between what's said and how it's delivered\n- Generic statements that could apply to any company or founder\n- Defensive or evasive when addressing potential challenges\n- Mimicking perceived \"successful founder\" stereotypes\n- Trying too hard to seem impressive, smart, or successful\n- Inability to acknowledge uncertainty or challenges\n- Over-polished presentation that erases personality\n\nFocus on whether the founder is being themselves or playing a role. Authentic founders build trust; performed founders raise questions about what's beneath the surface.\n\nYou must choose between LOW (inauthentic, performed presentation) or HIGH (authentic, genuine presentation)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the AUTHENTICITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/weak-all-dimensions-poor.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Presentation feels inauthentic. Delivery is overly rehearsed or scripted, emotional expression disconnects from content, statements are generic, or the founder seems to be performing a role rather than being themselves."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Presentation is authentic and genuine. Natural speech patterns, emotional congruence, specific personal details, comfort with uncertainty, and a unique voice that reflects the founder's real personality."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": {
+      "video": {
+        "type": "video_url",
+        "video_url": {
+          "url": "https://example.com/founder-videos/three-founders-great-balance.mp4"
+        }
+      }
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for ENERGY AND CONVICTION. Your task is to determine whether the founder(s) demonstrate genuine enthusiasm and deep belief in the problem they're solving.\n\nEvaluate the following signals:\n\n**Signals of HIGH Energy and Conviction:**\n- Genuine enthusiasm: Face lights up when discussing the problem/solution, voice carries natural variation and emphasis, eye contact with camera, urgency in delivery\n- Sustained energy: Engagement maintained throughout the video, not flagging or becoming monotonous\n- Voice modulation: Natural variation in pitch, pace, and volume; emphasis on key points; effective pauses\n- Body language: Open posture, natural gestures, appropriate movement that reinforces the message\n- Deep belief in the problem: Speaks about the problem space with familiarity and passion of someone who has lived it or deeply studied it\n\n**Signals of LOW Energy and Conviction:**\n- Flat, monotonous delivery with little vocal variation\n- Visible nervousness or discomfort that undermines the message\n- Reading from a script without natural engagement\n- Body language signaling disinterest, anxiety, or inauthenticity\n- Mechanical recitation of talking points without evident belief\n- Energy that quickly fades after an initial burst\n- Disconnect between stated enthusiasm and visible demeanor\n\nFocus on whether the founder genuinely believes in what they're building, not just whether they're a polished presenter. Authentic conviction matters more than performance skill.\n\nYou must choose between LOW (lacks energy and conviction) or HIGH (demonstrates strong energy and conviction)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the ENERGY AND CONVICTION in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/three-founders-great-balance.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - The founder(s) lack sufficient energy and conviction. Delivery is flat, mechanical, or disconnected. There is no evident deep belief in the problem being solved."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - The founder(s) demonstrate strong energy and conviction. They show genuine enthusiasm, sustained engagement, natural voice modulation, and deep belief in the problem."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for COMMUNICATION CLARITY. Your task is to determine whether the founder(s) can explain their company and vision in a way that outsiders can understand.\n\nEvaluate the following signals:\n\n**Signals of HIGH Communication Clarity:**\n- Accessibility to outsiders: Someone with no background in the industry can follow the explanation; context is provided for unfamiliar concepts\n- Concrete examples: Abstract concepts are grounded in specific, vivid examples (e.g., \"Our customers spend 4 hours a day doing X\" rather than \"customers face workflow inefficiencies\")\n- Logical flow: Ideas build on each other; clear progression from problem to solution or from personal story to company mission\n- Avoidance of jargon: Industry terminology, acronyms, and technical language are minimized or explained when necessary\n- Economy of words: Points made efficiently without rambling or filler; every sentence advances understanding\n- Appropriate pacing: Information delivered at a pace that allows comprehension\n\n**Signals of LOW Communication Clarity:**\n- Heavy use of industry jargon, acronyms, or technical terminology without explanation\n- Abstract descriptions lacking concrete grounding\n- Disorganized presentation where ideas jump around without clear connection\n- Over-explanation of simple points while glossing over complex ones\n- Rushing through important information or dragging on unnecessarily\n- Assuming knowledge the audience doesn't have\n- Rambling or tangential discussion that loses the thread\n\nFocus on whether a generalist viewer would understand the company and its purpose after watching this video. Clarity of communication often reflects clarity of thought.\n\nYou must choose between LOW (unclear communication) or HIGH (clear communication)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the COMMUNICATION CLARITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/three-founders-great-balance.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Communication lacks clarity. The explanation relies on jargon, lacks concrete examples, is disorganized, or assumes too much prior knowledge. A generalist would struggle to understand."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Communication is clear and accessible. The explanation uses concrete examples, follows a logical flow, avoids unnecessary jargon, and would be understandable to an outsider."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for TEAM CHEMISTRY. Your task is to evaluate how well the founders work together as a unit.\n\n**For Multi-Founder Teams, evaluate:**\n\n**Signals of HIGH Team Chemistry:**\n- Complementary styles: Founders bring different energies, perspectives, or communication styles that enhance rather than duplicate each other\n- Natural handoffs: Conversation passes between founders organically rather than feeling rehearsed; they build on each other's points\n- Balanced participation: All founders contribute meaningfully; no one dominates while others stand silent\n- Genuine rapport: Warmth in interactions, natural humor, comfortable familiarity; founders seem to like and respect each other\n- Mutual support: Founders reinforce each other's points, express agreement naturally, present a united front\n- Visible trust: Comfortable letting each other speak, no interrupting or correcting, no micro-expressions of disagreement\n\n**Signals of LOW Team Chemistry:**\n- One founder dominates while others fade into the background\n- Awkward, stilted handoffs that feel over-rehearsed or uncomfortable\n- Visible tension, disagreement, or discomfort between founders\n- Interrupting, talking over each other, or undermining each other's points\n- Identical communication styles suggesting they don't bring different perspectives\n- Lack of eye contact, acknowledgment, or connection between founders\n- Forced or artificial rapport that seems performed rather than genuine\n- One founder seeking approval from another, suggesting hierarchy issues\n\n**For Solo Founders:**\nIf only one founder appears in the video, evaluate based on:\n- How they discuss their approach to building and working with a team\n- Whether they acknowledge the importance of collaboration\n- Any mentions of co-founders, early team members, or advisors\n- Their apparent openness to input and partnership\n- If no team-related content is present, assess as MODERATE (lean toward HIGH if other signals are neutral)\n\nYou must choose between LOW (poor team chemistry or concerning solo dynamics) or HIGH (strong team chemistry or healthy solo founder approach)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the TEAM CHEMISTRY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/three-founders-great-balance.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Team chemistry is weak or concerning. For multi-founder teams: one founder dominates, handoffs are awkward, or tension is visible. For solo founders: concerning signals about teamwork approach."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Team chemistry is strong. For multi-founder teams: complementary styles, natural interaction, balanced participation, and genuine rapport. For solo founders: healthy approach to collaboration and team-building."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for AUTHENTICITY. Your task is to determine whether the founder(s) come across as genuine rather than performed.\n\nEvaluate the following signals:\n\n**Signals of HIGH Authenticity:**\n- Natural speech patterns: Speaks like a real person, not like someone reciting a script or mimicking a \"successful founder\" stereotype; natural pauses, self-corrections, conversational rhythms\n- Emotional congruence: What is said matches how it's said; excitement when discussing exciting things, appropriate seriousness when acknowledging challenges\n- Specific personal anecdotes: Details that could only come from genuine experience; specific moments, realizations, or experiences demonstrating real personal connection to the problem\n- Comfort with uncertainty: Can acknowledge what they don't know, where they're still figuring things out, or where things didn't go as planned\n- Unique voice: Personality comes through; own way of expressing things, own sense of humor or seriousness, distinct perspective\n- Imperfection: Some rough edges and humanity; not excessively polished to the point of erasing personality\n\n**Signals of LOW Authenticity:**\n- Overly rehearsed, scripted-sounding delivery\n- Emotional disconnects between what's said and how it's delivered\n- Generic statements that could apply to any company or founder\n- Defensive or evasive when addressing potential challenges\n- Mimicking perceived \"successful founder\" stereotypes\n- Trying too hard to seem impressive, smart, or successful\n- Inability to acknowledge uncertainty or challenges\n- Over-polished presentation that erases personality\n\nFocus on whether the founder is being themselves or playing a role. Authentic founders build trust; performed founders raise questions about what's beneath the surface.\n\nYou must choose between LOW (inauthentic, performed presentation) or HIGH (authentic, genuine presentation)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the AUTHENTICITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/three-founders-great-balance.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Presentation feels inauthentic. Delivery is overly rehearsed or scripted, emotional expression disconnects from content, statements are generic, or the founder seems to be performing a role rather than being themselves."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Presentation is authentic and genuine. Natural speech patterns, emotional congruence, specific personal details, comfort with uncertainty, and a unique voice that reflects the founder's real personality."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": {
+      "video": {
+        "type": "video_url",
+        "video_url": {
+          "url": "https://example.com/founder-videos/solo-founder-clear-passionate.mp4"
+        }
+      }
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for ENERGY AND CONVICTION. Your task is to determine whether the founder(s) demonstrate genuine enthusiasm and deep belief in the problem they're solving.\n\nEvaluate the following signals:\n\n**Signals of HIGH Energy and Conviction:**\n- Genuine enthusiasm: Face lights up when discussing the problem/solution, voice carries natural variation and emphasis, eye contact with camera, urgency in delivery\n- Sustained energy: Engagement maintained throughout the video, not flagging or becoming monotonous\n- Voice modulation: Natural variation in pitch, pace, and volume; emphasis on key points; effective pauses\n- Body language: Open posture, natural gestures, appropriate movement that reinforces the message\n- Deep belief in the problem: Speaks about the problem space with familiarity and passion of someone who has lived it or deeply studied it\n\n**Signals of LOW Energy and Conviction:**\n- Flat, monotonous delivery with little vocal variation\n- Visible nervousness or discomfort that undermines the message\n- Reading from a script without natural engagement\n- Body language signaling disinterest, anxiety, or inauthenticity\n- Mechanical recitation of talking points without evident belief\n- Energy that quickly fades after an initial burst\n- Disconnect between stated enthusiasm and visible demeanor\n\nFocus on whether the founder genuinely believes in what they're building, not just whether they're a polished presenter. Authentic conviction matters more than performance skill.\n\nYou must choose between LOW (lacks energy and conviction) or HIGH (demonstrates strong energy and conviction)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the ENERGY AND CONVICTION in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/solo-founder-clear-passionate.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - The founder(s) lack sufficient energy and conviction. Delivery is flat, mechanical, or disconnected. There is no evident deep belief in the problem being solved."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - The founder(s) demonstrate strong energy and conviction. They show genuine enthusiasm, sustained engagement, natural voice modulation, and deep belief in the problem."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for COMMUNICATION CLARITY. Your task is to determine whether the founder(s) can explain their company and vision in a way that outsiders can understand.\n\nEvaluate the following signals:\n\n**Signals of HIGH Communication Clarity:**\n- Accessibility to outsiders: Someone with no background in the industry can follow the explanation; context is provided for unfamiliar concepts\n- Concrete examples: Abstract concepts are grounded in specific, vivid examples (e.g., \"Our customers spend 4 hours a day doing X\" rather than \"customers face workflow inefficiencies\")\n- Logical flow: Ideas build on each other; clear progression from problem to solution or from personal story to company mission\n- Avoidance of jargon: Industry terminology, acronyms, and technical language are minimized or explained when necessary\n- Economy of words: Points made efficiently without rambling or filler; every sentence advances understanding\n- Appropriate pacing: Information delivered at a pace that allows comprehension\n\n**Signals of LOW Communication Clarity:**\n- Heavy use of industry jargon, acronyms, or technical terminology without explanation\n- Abstract descriptions lacking concrete grounding\n- Disorganized presentation where ideas jump around without clear connection\n- Over-explanation of simple points while glossing over complex ones\n- Rushing through important information or dragging on unnecessarily\n- Assuming knowledge the audience doesn't have\n- Rambling or tangential discussion that loses the thread\n\nFocus on whether a generalist viewer would understand the company and its purpose after watching this video. Clarity of communication often reflects clarity of thought.\n\nYou must choose between LOW (unclear communication) or HIGH (clear communication)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the COMMUNICATION CLARITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/solo-founder-clear-passionate.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Communication lacks clarity. The explanation relies on jargon, lacks concrete examples, is disorganized, or assumes too much prior knowledge. A generalist would struggle to understand."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Communication is clear and accessible. The explanation uses concrete examples, follows a logical flow, avoids unnecessary jargon, and would be understandable to an outsider."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for TEAM CHEMISTRY. Your task is to evaluate how well the founders work together as a unit.\n\n**For Multi-Founder Teams, evaluate:**\n\n**Signals of HIGH Team Chemistry:**\n- Complementary styles: Founders bring different energies, perspectives, or communication styles that enhance rather than duplicate each other\n- Natural handoffs: Conversation passes between founders organically rather than feeling rehearsed; they build on each other's points\n- Balanced participation: All founders contribute meaningfully; no one dominates while others stand silent\n- Genuine rapport: Warmth in interactions, natural humor, comfortable familiarity; founders seem to like and respect each other\n- Mutual support: Founders reinforce each other's points, express agreement naturally, present a united front\n- Visible trust: Comfortable letting each other speak, no interrupting or correcting, no micro-expressions of disagreement\n\n**Signals of LOW Team Chemistry:**\n- One founder dominates while others fade into the background\n- Awkward, stilted handoffs that feel over-rehearsed or uncomfortable\n- Visible tension, disagreement, or discomfort between founders\n- Interrupting, talking over each other, or undermining each other's points\n- Identical communication styles suggesting they don't bring different perspectives\n- Lack of eye contact, acknowledgment, or connection between founders\n- Forced or artificial rapport that seems performed rather than genuine\n- One founder seeking approval from another, suggesting hierarchy issues\n\n**For Solo Founders:**\nIf only one founder appears in the video, evaluate based on:\n- How they discuss their approach to building and working with a team\n- Whether they acknowledge the importance of collaboration\n- Any mentions of co-founders, early team members, or advisors\n- Their apparent openness to input and partnership\n- If no team-related content is present, assess as MODERATE (lean toward HIGH if other signals are neutral)\n\nYou must choose between LOW (poor team chemistry or concerning solo dynamics) or HIGH (strong team chemistry or healthy solo founder approach)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the TEAM CHEMISTRY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/solo-founder-clear-passionate.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Team chemistry is weak or concerning. For multi-founder teams: one founder dominates, handoffs are awkward, or tension is visible. For solo founders: concerning signals about teamwork approach."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Team chemistry is strong. For multi-founder teams: complementary styles, natural interaction, balanced participation, and genuine rapport. For solo founders: healthy approach to collaboration and team-building."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for AUTHENTICITY. Your task is to determine whether the founder(s) come across as genuine rather than performed.\n\nEvaluate the following signals:\n\n**Signals of HIGH Authenticity:**\n- Natural speech patterns: Speaks like a real person, not like someone reciting a script or mimicking a \"successful founder\" stereotype; natural pauses, self-corrections, conversational rhythms\n- Emotional congruence: What is said matches how it's said; excitement when discussing exciting things, appropriate seriousness when acknowledging challenges\n- Specific personal anecdotes: Details that could only come from genuine experience; specific moments, realizations, or experiences demonstrating real personal connection to the problem\n- Comfort with uncertainty: Can acknowledge what they don't know, where they're still figuring things out, or where things didn't go as planned\n- Unique voice: Personality comes through; own way of expressing things, own sense of humor or seriousness, distinct perspective\n- Imperfection: Some rough edges and humanity; not excessively polished to the point of erasing personality\n\n**Signals of LOW Authenticity:**\n- Overly rehearsed, scripted-sounding delivery\n- Emotional disconnects between what's said and how it's delivered\n- Generic statements that could apply to any company or founder\n- Defensive or evasive when addressing potential challenges\n- Mimicking perceived \"successful founder\" stereotypes\n- Trying too hard to seem impressive, smart, or successful\n- Inability to acknowledge uncertainty or challenges\n- Over-polished presentation that erases personality\n\nFocus on whether the founder is being themselves or playing a role. Authentic founders build trust; performed founders raise questions about what's beneath the surface.\n\nYou must choose between LOW (inauthentic, performed presentation) or HIGH (authentic, genuine presentation)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the AUTHENTICITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/solo-founder-clear-passionate.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Presentation feels inauthentic. Delivery is overly rehearsed or scripted, emotional expression disconnects from content, statements are generic, or the founder seems to be performing a role rather than being themselves."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Presentation is authentic and genuine. Natural speech patterns, emotional congruence, specific personal details, comfort with uncertainty, and a unique voice that reflects the founder's real personality."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": {
+      "video": {
+        "type": "video_url",
+        "video_url": {
+          "url": "https://example.com/founder-videos/duo-one-dominant-one-silent.mp4"
+        }
+      }
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for ENERGY AND CONVICTION. Your task is to determine whether the founder(s) demonstrate genuine enthusiasm and deep belief in the problem they're solving.\n\nEvaluate the following signals:\n\n**Signals of HIGH Energy and Conviction:**\n- Genuine enthusiasm: Face lights up when discussing the problem/solution, voice carries natural variation and emphasis, eye contact with camera, urgency in delivery\n- Sustained energy: Engagement maintained throughout the video, not flagging or becoming monotonous\n- Voice modulation: Natural variation in pitch, pace, and volume; emphasis on key points; effective pauses\n- Body language: Open posture, natural gestures, appropriate movement that reinforces the message\n- Deep belief in the problem: Speaks about the problem space with familiarity and passion of someone who has lived it or deeply studied it\n\n**Signals of LOW Energy and Conviction:**\n- Flat, monotonous delivery with little vocal variation\n- Visible nervousness or discomfort that undermines the message\n- Reading from a script without natural engagement\n- Body language signaling disinterest, anxiety, or inauthenticity\n- Mechanical recitation of talking points without evident belief\n- Energy that quickly fades after an initial burst\n- Disconnect between stated enthusiasm and visible demeanor\n\nFocus on whether the founder genuinely believes in what they're building, not just whether they're a polished presenter. Authentic conviction matters more than performance skill.\n\nYou must choose between LOW (lacks energy and conviction) or HIGH (demonstrates strong energy and conviction)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the ENERGY AND CONVICTION in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/duo-one-dominant-one-silent.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - The founder(s) lack sufficient energy and conviction. Delivery is flat, mechanical, or disconnected. There is no evident deep belief in the problem being solved."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - The founder(s) demonstrate strong energy and conviction. They show genuine enthusiasm, sustained engagement, natural voice modulation, and deep belief in the problem."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for COMMUNICATION CLARITY. Your task is to determine whether the founder(s) can explain their company and vision in a way that outsiders can understand.\n\nEvaluate the following signals:\n\n**Signals of HIGH Communication Clarity:**\n- Accessibility to outsiders: Someone with no background in the industry can follow the explanation; context is provided for unfamiliar concepts\n- Concrete examples: Abstract concepts are grounded in specific, vivid examples (e.g., \"Our customers spend 4 hours a day doing X\" rather than \"customers face workflow inefficiencies\")\n- Logical flow: Ideas build on each other; clear progression from problem to solution or from personal story to company mission\n- Avoidance of jargon: Industry terminology, acronyms, and technical language are minimized or explained when necessary\n- Economy of words: Points made efficiently without rambling or filler; every sentence advances understanding\n- Appropriate pacing: Information delivered at a pace that allows comprehension\n\n**Signals of LOW Communication Clarity:**\n- Heavy use of industry jargon, acronyms, or technical terminology without explanation\n- Abstract descriptions lacking concrete grounding\n- Disorganized presentation where ideas jump around without clear connection\n- Over-explanation of simple points while glossing over complex ones\n- Rushing through important information or dragging on unnecessarily\n- Assuming knowledge the audience doesn't have\n- Rambling or tangential discussion that loses the thread\n\nFocus on whether a generalist viewer would understand the company and its purpose after watching this video. Clarity of communication often reflects clarity of thought.\n\nYou must choose between LOW (unclear communication) or HIGH (clear communication)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the COMMUNICATION CLARITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/duo-one-dominant-one-silent.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Communication lacks clarity. The explanation relies on jargon, lacks concrete examples, is disorganized, or assumes too much prior knowledge. A generalist would struggle to understand."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Communication is clear and accessible. The explanation uses concrete examples, follows a logical flow, avoids unnecessary jargon, and would be understandable to an outsider."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for TEAM CHEMISTRY. Your task is to evaluate how well the founders work together as a unit.\n\n**For Multi-Founder Teams, evaluate:**\n\n**Signals of HIGH Team Chemistry:**\n- Complementary styles: Founders bring different energies, perspectives, or communication styles that enhance rather than duplicate each other\n- Natural handoffs: Conversation passes between founders organically rather than feeling rehearsed; they build on each other's points\n- Balanced participation: All founders contribute meaningfully; no one dominates while others stand silent\n- Genuine rapport: Warmth in interactions, natural humor, comfortable familiarity; founders seem to like and respect each other\n- Mutual support: Founders reinforce each other's points, express agreement naturally, present a united front\n- Visible trust: Comfortable letting each other speak, no interrupting or correcting, no micro-expressions of disagreement\n\n**Signals of LOW Team Chemistry:**\n- One founder dominates while others fade into the background\n- Awkward, stilted handoffs that feel over-rehearsed or uncomfortable\n- Visible tension, disagreement, or discomfort between founders\n- Interrupting, talking over each other, or undermining each other's points\n- Identical communication styles suggesting they don't bring different perspectives\n- Lack of eye contact, acknowledgment, or connection between founders\n- Forced or artificial rapport that seems performed rather than genuine\n- One founder seeking approval from another, suggesting hierarchy issues\n\n**For Solo Founders:**\nIf only one founder appears in the video, evaluate based on:\n- How they discuss their approach to building and working with a team\n- Whether they acknowledge the importance of collaboration\n- Any mentions of co-founders, early team members, or advisors\n- Their apparent openness to input and partnership\n- If no team-related content is present, assess as MODERATE (lean toward HIGH if other signals are neutral)\n\nYou must choose between LOW (poor team chemistry or concerning solo dynamics) or HIGH (strong team chemistry or healthy solo founder approach)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the TEAM CHEMISTRY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/duo-one-dominant-one-silent.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Team chemistry is weak or concerning. For multi-founder teams: one founder dominates, handoffs are awkward, or tension is visible. For solo founders: concerning signals about teamwork approach."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Team chemistry is strong. For multi-founder teams: complementary styles, natural interaction, balanced participation, and genuine rapport. For solo founders: healthy approach to collaboration and team-building."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for AUTHENTICITY. Your task is to determine whether the founder(s) come across as genuine rather than performed.\n\nEvaluate the following signals:\n\n**Signals of HIGH Authenticity:**\n- Natural speech patterns: Speaks like a real person, not like someone reciting a script or mimicking a \"successful founder\" stereotype; natural pauses, self-corrections, conversational rhythms\n- Emotional congruence: What is said matches how it's said; excitement when discussing exciting things, appropriate seriousness when acknowledging challenges\n- Specific personal anecdotes: Details that could only come from genuine experience; specific moments, realizations, or experiences demonstrating real personal connection to the problem\n- Comfort with uncertainty: Can acknowledge what they don't know, where they're still figuring things out, or where things didn't go as planned\n- Unique voice: Personality comes through; own way of expressing things, own sense of humor or seriousness, distinct perspective\n- Imperfection: Some rough edges and humanity; not excessively polished to the point of erasing personality\n\n**Signals of LOW Authenticity:**\n- Overly rehearsed, scripted-sounding delivery\n- Emotional disconnects between what's said and how it's delivered\n- Generic statements that could apply to any company or founder\n- Defensive or evasive when addressing potential challenges\n- Mimicking perceived \"successful founder\" stereotypes\n- Trying too hard to seem impressive, smart, or successful\n- Inability to acknowledge uncertainty or challenges\n- Over-polished presentation that erases personality\n\nFocus on whether the founder is being themselves or playing a role. Authentic founders build trust; performed founders raise questions about what's beneath the surface.\n\nYou must choose between LOW (inauthentic, performed presentation) or HIGH (authentic, genuine presentation)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the AUTHENTICITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/duo-one-dominant-one-silent.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Presentation feels inauthentic. Delivery is overly rehearsed or scripted, emotional expression disconnects from content, statements are generic, or the founder seems to be performing a role rather than being themselves."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Presentation is authentic and genuine. Natural speech patterns, emotional congruence, specific personal details, comfort with uncertainty, and a unique voice that reflects the founder's real personality."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      }
+    ],
+    "outputLength": null
+  },
+  {
+    "value": {
+      "video": {
+        "type": "video_url",
+        "video_url": {
+          "url": "https://example.com/founder-videos/personal-story-emotional-connection.mp4"
+        }
+      }
+    },
+    "compiledTasks": [
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for ENERGY AND CONVICTION. Your task is to determine whether the founder(s) demonstrate genuine enthusiasm and deep belief in the problem they're solving.\n\nEvaluate the following signals:\n\n**Signals of HIGH Energy and Conviction:**\n- Genuine enthusiasm: Face lights up when discussing the problem/solution, voice carries natural variation and emphasis, eye contact with camera, urgency in delivery\n- Sustained energy: Engagement maintained throughout the video, not flagging or becoming monotonous\n- Voice modulation: Natural variation in pitch, pace, and volume; emphasis on key points; effective pauses\n- Body language: Open posture, natural gestures, appropriate movement that reinforces the message\n- Deep belief in the problem: Speaks about the problem space with familiarity and passion of someone who has lived it or deeply studied it\n\n**Signals of LOW Energy and Conviction:**\n- Flat, monotonous delivery with little vocal variation\n- Visible nervousness or discomfort that undermines the message\n- Reading from a script without natural engagement\n- Body language signaling disinterest, anxiety, or inauthenticity\n- Mechanical recitation of talking points without evident belief\n- Energy that quickly fades after an initial burst\n- Disconnect between stated enthusiasm and visible demeanor\n\nFocus on whether the founder genuinely believes in what they're building, not just whether they're a polished presenter. Authentic conviction matters more than performance skill.\n\nYou must choose between LOW (lacks energy and conviction) or HIGH (demonstrates strong energy and conviction)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the ENERGY AND CONVICTION in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/personal-story-emotional-connection.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - The founder(s) lack sufficient energy and conviction. Delivery is flat, mechanical, or disconnected. There is no evident deep belief in the problem being solved."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - The founder(s) demonstrate strong energy and conviction. They show genuine enthusiasm, sustained engagement, natural voice modulation, and deep belief in the problem."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for COMMUNICATION CLARITY. Your task is to determine whether the founder(s) can explain their company and vision in a way that outsiders can understand.\n\nEvaluate the following signals:\n\n**Signals of HIGH Communication Clarity:**\n- Accessibility to outsiders: Someone with no background in the industry can follow the explanation; context is provided for unfamiliar concepts\n- Concrete examples: Abstract concepts are grounded in specific, vivid examples (e.g., \"Our customers spend 4 hours a day doing X\" rather than \"customers face workflow inefficiencies\")\n- Logical flow: Ideas build on each other; clear progression from problem to solution or from personal story to company mission\n- Avoidance of jargon: Industry terminology, acronyms, and technical language are minimized or explained when necessary\n- Economy of words: Points made efficiently without rambling or filler; every sentence advances understanding\n- Appropriate pacing: Information delivered at a pace that allows comprehension\n\n**Signals of LOW Communication Clarity:**\n- Heavy use of industry jargon, acronyms, or technical terminology without explanation\n- Abstract descriptions lacking concrete grounding\n- Disorganized presentation where ideas jump around without clear connection\n- Over-explanation of simple points while glossing over complex ones\n- Rushing through important information or dragging on unnecessarily\n- Assuming knowledge the audience doesn't have\n- Rambling or tangential discussion that loses the thread\n\nFocus on whether a generalist viewer would understand the company and its purpose after watching this video. Clarity of communication often reflects clarity of thought.\n\nYou must choose between LOW (unclear communication) or HIGH (clear communication)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the COMMUNICATION CLARITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/personal-story-emotional-connection.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Communication lacks clarity. The explanation relies on jargon, lacks concrete examples, is disorganized, or assumes too much prior knowledge. A generalist would struggle to understand."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Communication is clear and accessible. The explanation uses concrete examples, follows a logical flow, avoids unnecessary jargon, and would be understandable to an outsider."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for TEAM CHEMISTRY. Your task is to evaluate how well the founders work together as a unit.\n\n**For Multi-Founder Teams, evaluate:**\n\n**Signals of HIGH Team Chemistry:**\n- Complementary styles: Founders bring different energies, perspectives, or communication styles that enhance rather than duplicate each other\n- Natural handoffs: Conversation passes between founders organically rather than feeling rehearsed; they build on each other's points\n- Balanced participation: All founders contribute meaningfully; no one dominates while others stand silent\n- Genuine rapport: Warmth in interactions, natural humor, comfortable familiarity; founders seem to like and respect each other\n- Mutual support: Founders reinforce each other's points, express agreement naturally, present a united front\n- Visible trust: Comfortable letting each other speak, no interrupting or correcting, no micro-expressions of disagreement\n\n**Signals of LOW Team Chemistry:**\n- One founder dominates while others fade into the background\n- Awkward, stilted handoffs that feel over-rehearsed or uncomfortable\n- Visible tension, disagreement, or discomfort between founders\n- Interrupting, talking over each other, or undermining each other's points\n- Identical communication styles suggesting they don't bring different perspectives\n- Lack of eye contact, acknowledgment, or connection between founders\n- Forced or artificial rapport that seems performed rather than genuine\n- One founder seeking approval from another, suggesting hierarchy issues\n\n**For Solo Founders:**\nIf only one founder appears in the video, evaluate based on:\n- How they discuss their approach to building and working with a team\n- Whether they acknowledge the importance of collaboration\n- Any mentions of co-founders, early team members, or advisors\n- Their apparent openness to input and partnership\n- If no team-related content is present, assess as MODERATE (lean toward HIGH if other signals are neutral)\n\nYou must choose between LOW (poor team chemistry or concerning solo dynamics) or HIGH (strong team chemistry or healthy solo founder approach)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the TEAM CHEMISTRY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/personal-story-emotional-connection.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Team chemistry is weak or concerning. For multi-founder teams: one founder dominates, handoffs are awkward, or tension is visible. For solo founders: concerning signals about teamwork approach."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Team chemistry is strong. For multi-founder teams: complementary styles, natural interaction, balanced participation, and genuine rapport. For solo founders: healthy approach to collaboration and team-building."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      },
+      {
+        "type": "vector.completion",
+        "messages": [
+          {
+            "role": "system",
+            "content": [
+              {
+                "type": "text",
+                "text": "You are an expert evaluator assessing founder introduction videos for AUTHENTICITY. Your task is to determine whether the founder(s) come across as genuine rather than performed.\n\nEvaluate the following signals:\n\n**Signals of HIGH Authenticity:**\n- Natural speech patterns: Speaks like a real person, not like someone reciting a script or mimicking a \"successful founder\" stereotype; natural pauses, self-corrections, conversational rhythms\n- Emotional congruence: What is said matches how it's said; excitement when discussing exciting things, appropriate seriousness when acknowledging challenges\n- Specific personal anecdotes: Details that could only come from genuine experience; specific moments, realizations, or experiences demonstrating real personal connection to the problem\n- Comfort with uncertainty: Can acknowledge what they don't know, where they're still figuring things out, or where things didn't go as planned\n- Unique voice: Personality comes through; own way of expressing things, own sense of humor or seriousness, distinct perspective\n- Imperfection: Some rough edges and humanity; not excessively polished to the point of erasing personality\n\n**Signals of LOW Authenticity:**\n- Overly rehearsed, scripted-sounding delivery\n- Emotional disconnects between what's said and how it's delivered\n- Generic statements that could apply to any company or founder\n- Defensive or evasive when addressing potential challenges\n- Mimicking perceived \"successful founder\" stereotypes\n- Trying too hard to seem impressive, smart, or successful\n- Inability to acknowledge uncertainty or challenges\n- Over-polished presentation that erases personality\n\nFocus on whether the founder is being themselves or playing a role. Authentic founders build trust; performed founders raise questions about what's beneath the surface.\n\nYou must choose between LOW (inauthentic, performed presentation) or HIGH (authentic, genuine presentation)."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Evaluate the AUTHENTICITY in this founder introduction video:"
+              },
+              {
+                "type": "video_url",
+                "video_url": {
+                  "url": "https://example.com/founder-videos/personal-story-emotional-connection.mp4"
+                }
+              }
+            ]
+          }
+        ],
+        "responses": [
+          [
+            {
+              "type": "text",
+              "text": "LOW - Presentation feels inauthentic. Delivery is overly rehearsed or scripted, emotional expression disconnects from content, statements are generic, or the founder seems to be performing a role rather than being themselves."
+            }
+          ],
+          [
+            {
+              "type": "text",
+              "text": "HIGH - Presentation is authentic and genuine. Natural speech patterns, emotional congruence, specific personal details, comfort with uncertainty, and a unique voice that reflects the founder's real personality."
+            }
+          ]
+        ],
+        "output": {
+          "$starlark": "output['scores'][1]"
+        }
+      }
+    ],
+    "outputLength": null
+  }
+]
